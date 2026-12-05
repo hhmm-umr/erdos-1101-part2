@@ -1,6 +1,7 @@
 # An Elementary Proof of Erdős Problem #1101 (Part 2): Sub-Exponential Good Sequences
 
 [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000020-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020&version=1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24852844.svg)](https://doi.org/10.5281/zenodo.24852844)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
