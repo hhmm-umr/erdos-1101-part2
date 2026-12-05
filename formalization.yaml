@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Elementary Proof of Erdős Problem #1101, Part 2 (Good Sequences with Sub-Exponential Growth)"
+  description: >-
+    A complete, self-contained elementary proof and Lean 4 formalization of Erdős
+    Problem #1101, Part 2 (Erdos1101.erdos_1101.parts.ii): there exists a strictly
+    increasing pairwise coprime sequence u of positive integers with convergent
+    reciprocal sum whose sieved set A_u satisfies the maximal-gap bound
+    A_u(k+1) - A_u(k) < (1 + eps) * t_x / D(u) for all sufficiently large x, while
+    growing sub-exponentially with log(u_n) = O(sqrt(n)) = o(n). The proof avoids
+    the Prime Number Theorem and infinite product measure theory by combining
+    base-16 Chebyshev central-binomial prime bounds, modular periodicity, an exact
+    finite generating-function saddle-point tail bound, and finite-step
+    derandomization via the Method of Conditional Expectations.
+  authors:
+    - "hhmm-umr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "hhmm-umr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11B05", "11A41"]
+
+sources:
+  - title: "An elementary proof of Erdős Problem #1101, Part 2: good sequences with sub-exponential growth"
+    type: "original-proof"
+    relationship: "other"
+    note: "Self-contained elementary proof via Chebyshev blocks, finite generating functions, and finite Method of Conditional Expectations, formally verified in Lean 4."
+  - title: "Erdős Problem #1101"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list maintainer"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: "web post"
+    location: "https://www.erdosproblems.com/1101"
+    relationship: "background"
+    note: "Source of Erdős Problem #1101 on maximal gaps in sieved sets A_u of pairwise coprime sequences."
+  - title: "FormalConjectures/ErdosProblems/1101.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1101.lean"
+    relationship: "background"
+    note: "Source of the verbatim Lean 4 definitions ASet, A, t, IsGood and the open target Erdos1101.erdos_1101.parts.ii."
+  - title: "Mémoire sur les nombres premiers"
+    authors:
+      - "Pafnuty L. Chebyshev"
+    type: "article"
+    location: "J. Math. Pures Appl. 17 (1852), 366-390"
+    relationship: "background"
+    note: "Elementary central-binomial prime lower-bound method used for the base-16 prime blocks."
+  - title: "The Probabilistic Method (4th ed.)"
+    authors:
+      - "Noga Alon"
+      - "Joel H. Spencer"
+    type: "book"
+    location: "Wiley, 2016"
+    relationship: "background"
+    note: "Reference for the Method of Conditional Expectations used to derandomize block choices."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1101.lean"
+    relationship: "adapts"
+    note: >-
+      Reuses the verbatim Lean 4 definitions Erdos1101.ASet, Erdos1101.A, Erdos1101.t,
+      and Erdos1101.IsGood and proves the verbatim open target
+      Erdos1101.erdos_1101.parts.ii from FormalConjectures/ErdosProblems/1101.lean.
+
+status:
+  scope: >-
+    Unconditionally proves Part 2 of Erdős Problem #1101 (Erdos1101.erdos_1101.parts.ii:
+    existence of a good sequence with log(u_n) = o(n), in fact log(u_n) = O(sqrt(n))),
+    with zero sorry, zero admit, zero native_decide, zero option overrides, and strictly
+    the three standard Lean axioms [propext, Classical.choice, Quot.sound]. Part 1
+    (nonexistence of polynomially growing good sequences) is not addressed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for proof design and Lean 4 / Mathlib formalization."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by hhmm-umr with the assistance of Gemini 4 Neon, covering the elementary
+    base-16 Chebyshev prime bounds, finite generating-function tail bounds, finite
+    Method of Conditional Expectations, and the complete Lean 4 / Mathlib formalization.
+
+fidelity:
+  divergences: >-
+    None known. Erdos1101.ASet, Erdos1101.A, Erdos1101.t, Erdos1101.IsGood, and
+    Erdos1101.erdos_1101.parts.ii match FormalConjectures/ErdosProblems/1101.lean
+    character-for-character. Both HasProd (for the Euler product tprod) and BddAbove
+    (for the sSup defining t) are proved explicitly, ruling out junk-value loopholes.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "hhmm-umr"
+  notes: >-
+    Completed and reviewed with the assistance of Gemini 4 Neon. Verified verbatim
+    alignment with FormalConjectures/ErdosProblems/1101.lean via _root_-qualified
+    elaboration checks; verified clean compilation under lake --wfail build (zero
+    warnings, zero sorry, zero native_decide, all 539 declarations strictly within
+    [propext, Classical.choice, Quot.sound]).
+
+alignment:
+  namespace: "Erdos1101"
+  statements:
+    - source: "Erdős Problem #1101, Part 2 (FormalConjectures/ErdosProblems/1101.lean)"
+      lean: "Erdos1101.erdos_1101.parts.ii"
+      module: "Solution"
+      status: "proved"
+      note: "Exact verbatim statement of Part 2 of Erdős Problem #1101, proved unconditionally with log(u_n) = O(sqrt(n))."
+
+acknowledgements: "Lean 4 and Mathlib contributors."
