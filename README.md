@@ -19,7 +19,7 @@ a_k < x \implies a_{k+1} - a_k < (1 + \varepsilon)\, t_u(x) \prod_{i=0}^{\infty}
 
 Erdős Problem #1101 asks how slowly a good sequence can grow: Part 1 conjectures that no good sequence has polynomial growth, while **Part 2** asks whether there exists a good sequence with **sub-exponential growth**, i.e., $`\log u_n = o(n)`$ as $`n \to \infty`$.
 
-We give a **completely elementary, unconditional proof of Erdős Problem #1101, Part 2**, constructing a good sequence of primes satisfying the stronger growth bound
+We give an **independent, completely elementary, unconditional proof of Erdős Problem #1101, Part 2**, constructing a good sequence of primes satisfying the stronger growth bound
 
 ```math
 \log u_n \le \bigl(\sqrt{2n} + 5\bigr)\log 16 = O\bigl(\sqrt{n}\bigr) = o(n).
@@ -67,7 +67,7 @@ An interval of length $`L`$ therefore contains approximately $`L \cdot D(u)`$ el
 
 Erdős asked for the slowest possible growth rate of a good sequence $`u`$:
 - **Part 1 (Polynomial growth):** Does there exist a good sequence with $`u_n = O(n^k)`$ for some $`k`$? (Conjectured **no**.)
-- **Part 2 (Sub-exponential growth):** Does there exist a good sequence with $`\log u_n = o(n)`$? (Conjectured **yes** — **proved here unconditionally**.)
+- **Part 2 (Sub-exponential growth):** Does there exist a good sequence with $`\log u_n = o(n)`$? (Conjectured **yes**; an earlier informal resolution with $`u_n = \exp((1 + o(1))\sqrt{n})`$ was posted on the [Erdős Problems #1101 discussion thread](https://www.erdosproblems.com/forum/thread/1101) in April 2026, and this repository provides an independent elementary proof and full Lean 4 formalization.)
 
 ### Why Base-16 Prime Blocks Work
 
@@ -389,7 +389,7 @@ EOF
 ## References
 
 - N. Alon and J. H. Spencer, *The Probabilistic Method*, 4th ed., John Wiley & Sons, Hoboken, NJ, 2016.
-- T. F. Bloom, *Erdős Problems — Problem #1101*, [erdosproblems.com/1101](https://www.erdosproblems.com/1101).
+- T. F. Bloom, *Erdős Problems — Problem #1101*, [erdosproblems.com/1101](https://www.erdosproblems.com/1101), and [Discussion Thread #1101](https://www.erdosproblems.com/forum/thread/1101) (including the April 2026 informal forum note by `lipet2k`, checked informally by N. Sothanaphan).
 - P. L. Chebyshev, *Mémoire sur les nombres premiers*, Journal de Mathématiques Pures et Appliquées **17** (1852), 366–390.
 - P. Erdős and J. L. Selfridge, *On a combinatorial game*, Journal of Combinatorial Theory, Series A **14** (1973), 298–301.
 - The Mathlib Community, *Mathlib4* (`v4.36.0`), [github.com/leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4).

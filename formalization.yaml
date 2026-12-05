@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Elementary Proof of Erdős Problem #1101, Part 2 (Good Sequences with Sub-Exponential Growth)"
   description: >-
-    A complete, self-contained elementary proof and Lean 4 formalization of Erdős
+    An independent, self-contained elementary proof and Lean 4 formalization of Erdős
     Problem #1101, Part 2 (Erdos1101.erdos_1101.parts.ii): there exists a strictly
     increasing pairwise coprime sequence u of positive integers with convergent
     reciprocal sum whose sieved set A_u satisfies the maximal-gap bound
@@ -25,23 +25,43 @@ classification:
   msc2020: ["11N36", "11B05", "11A41"]
 
 sources:
-  - title: "An elementary proof of Erdős Problem #1101, Part 2: good sequences with sub-exponential growth"
-    type: "original-proof"
-    relationship: "other"
-    note: "Self-contained elementary proof via Chebyshev blocks, finite generating functions, and finite Method of Conditional Expectations, formally verified in Lean 4."
+  - title: "Partial result (subexponential good sequence) — Erdős Problem #1101 discussion thread"
+    authors:
+      - "lipet2k"
+    contributors:
+      - name: "Nat Sothanaphan"
+        role: "informal verifier"
+    id: "https://www.erdosproblems.com/forum/thread/1101"
+    type: "web post"
+    location: "Forum comment posted 2026-04-27 (22:48) and verification reply by Nat Sothanaphan on 2026-04-28 (12:46)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      A literature search on 2026-12-05 across erdosproblems.com/1101 (and its discussion
+      thread), google-deepmind/formal-conjectures (open and closed PRs), arXiv, and the
+      Palomar Registry identified this earlier informal forum post by lipet2k (2026-04-27)
+      claiming a positive resolution to Part 2 with u_n = exp((1 + o(1)) sqrt(n)),
+      informally checked by Nat Sothanaphan (2026-04-28). No prior published paper or
+      machine-verified Lean formalization of Part 2 was found. The proof formalized in
+      this repository was developed independently without consulting the Google Drive
+      document linked in that comment, using base-16 Chebyshev central-binomial prime
+      bounds, an exact finite generating-function saddle-point bound, and finite-step
+      Method of Conditional Expectations.
   - title: "Erdős Problem #1101"
     contributors:
       - name: "Thomas Bloom"
         role: "problem-list maintainer"
       - name: "Paul Erdős"
         role: "problem-proposer"
+    id: "https://www.erdosproblems.com/1101"
     type: "web post"
-    location: "https://www.erdosproblems.com/1101"
+    location: "Problem #1101 (citing Erdős [Er81h, p. 178])"
     relationship: "background"
     note: "Source of Erdős Problem #1101 on maximal gaps in sieved sets A_u of pairwise coprime sequences."
   - title: "FormalConjectures/ErdosProblems/1101.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1101.lean"
     type: "formalization"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1101.lean"
+    location: "Erdos1101.erdos_1101.parts.ii"
     relationship: "background"
     note: "Source of the verbatim Lean 4 definitions ASet, A, t, IsGood and the open target Erdos1101.erdos_1101.parts.ii."
   - title: "Mémoire sur les nombres premiers"
@@ -118,6 +138,6 @@ alignment:
       lean: "Erdos1101.erdos_1101.parts.ii"
       module: "Solution"
       status: "proved"
-      note: "Exact verbatim statement of Part 2 of Erdős Problem #1101, proved unconditionally with log(u_n) = O(sqrt(n))."
+      note: "Exact verbatim statement of Part 2 of Erdős Problem #1101, proved independently with log(u_n) = O(sqrt(n))."
 
 acknowledgements: "Lean 4 and Mathlib contributors."
